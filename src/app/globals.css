@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ece9df;
+  --surface: #f1ede5;
+  --border: #ded5c7;
+  --accent: #847d78;
+  --accent-text: #4f4843;
+  --primary: #302a26;
+  --foreground: #171412;
+  --sparkle-deep: #b89b62;
+  --sparkle-gold: #c5a059;
+  --sparkle-mid: #c9b28b;
+  --sparkle-soft: #d4c19e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-primary: var(--primary);
+  --color-foreground: var(--foreground);
+  --font-serif: var(--font-playfair-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+}
+
+html {
+  background-color: var(--background);
+  color: var(--foreground);
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  /* Subtle warm cotton-paper texture using pure CSS */
+  background-image: radial-gradient(
+      rgba(48, 42, 38, 0.032) 0.65px,
+      transparent 0.65px
+    ),
+    radial-gradient(rgba(132, 125, 120, 0.025) 0.65px, transparent 0.65px);
+  background-size: 28px 28px;
+  background-position:
+    0 0,
+    14px 14px;
+}
+
+::selection {
+  background-color: #302a26;
+  color: #f1ede5;
+}
+
+/* Smooth entrance motion */
+@keyframes ny-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ny-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ny-rule-expand {
+  from {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* Gentle floating & twinkling golden sparkles */
+@keyframes ny-sparkle-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(var(--drift-x, 8px), var(--drift-y, -16px), 0);
+  }
+}
+
+@keyframes ny-sparkle-twinkle {
+  0%,
+  100% {
+    opacity: calc(var(--sparkle-opacity, 0.75) * 0.25);
+    transform: scale(0.78);
+  }
+  30% {
+    opacity: var(--sparkle-opacity, 0.75);
+    transform: scale(1.1);
+  }
+  55% {
+    opacity: calc(var(--sparkle-opacity, 0.75) * 0.42);
+    transform: scale(0.9);
+  }
+  80% {
+    opacity: calc(var(--sparkle-opacity, 0.75) * 0.96);
+    transform: scale(1.06);
+  }
+}
+
+/* Smooth left-to-right champagne-gold shimmer across "2027" */
+@keyframes ny-year-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  64%,
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-fade-in {
+  animation: ny-fade-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rise-in {
+  animation: ny-rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-rule-expand {
+  transform-origin: left center;
+  animation: ny-rule-expand 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (max-width: 1023px) {
+  .animate-rule-expand {
+    transform-origin: center center;
+  }
+}
+
+.ny-sparkle-float {
+  animation: ny-sparkle-float var(--float-duration, 10s) ease-in-out
+    var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.ny-sparkle-twinkle {
+  animation: ny-sparkle-twinkle var(--twinkle-duration, 4s) ease-in-out
+    var(--twinkle-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.ny-year-shimmer {
+  color: #302a26;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .ny-year-shimmer {
+    background-image: linear-gradient(
+      110deg,
+      #302a26 0%,
+      #302a26 36%,
+      #b89b62 45%,
+      #c9b28b 49%,
+      #e5d5b5 51.5%,
+      #c9b28b 54%,
+      #b89b62 58%,
+      #302a26 67%,
+      #302a26 100%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: ny-year-shimmer 6s ease-in-out infinite;
+  }
+}
+
+.invitation-card-shadow {
+  box-shadow:
+    0 1px 2px rgba(23, 20, 18, 0.03),
+    0 14px 38px -18px rgba(48, 42, 38, 0.14),
+    0 28px 64px -36px rgba(48, 42, 38, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-rise-in,
+  .animate-rule-expand,
+  .ny-sparkle-float,
+  .ny-sparkle-twinkle,
+  .ny-year-shimmer {
+    animation: none !important;
+    will-change: auto !important;
+  }
+
+  .ny-year-shimmer {
+    background-image: none !important;
+    color: #302a26 !important;
+    -webkit-text-fill-color: #302a26 !important;
+  }
+
+  .animate-fade-in,
+  .animate-rise-in,
+  .animate-rule-expand {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ny-sparkle-float {
+    transform: none !important;
+  }
+
+  .ny-sparkle-twinkle {
+    opacity: calc(var(--sparkle-opacity, 0.65) * 0.6) !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
