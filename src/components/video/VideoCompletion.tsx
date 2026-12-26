@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import Link from "next/link";
+import { LogoutButton } from "@/components/auth/LogoutButton";
 import { brandConfig } from "@/config/brand";
 import { videoConfig } from "@/config/video";
 import styles from "@/app/greeting/greeting.module.css";
@@ -65,11 +65,12 @@ export function VideoCompletion({
             {completion.replayLabel}
           </button>
 
-          <Link href="/login" className={styles.secondaryButton}>
+          <LogoutButton className={styles.secondaryButton}>
             {completion.exitLabel}
-          </Link>
+          </LogoutButton>
         </div>
       </div>
     </section>
   );
 }
+

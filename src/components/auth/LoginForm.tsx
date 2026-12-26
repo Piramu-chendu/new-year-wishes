@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
 import { brandConfig } from "@/config/brand";
@@ -96,17 +96,14 @@ function SpinnerIcon() {
   );
 }
 
-/**
- * Frontend-only client login card (Phase 2).
- * Does NOT authenticate, store credentials, or log entered passwords.
- */
+/** Client login card connected to the authentication API. */
 export function LoginForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [devNoticeVisible, setDevNoticeVisible] = useState(false);
+  const [loginError, setLoginError] = useState("");
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
@@ -125,7 +122,7 @@ export function LoginForm() {
 
     const validationErrors = validate();
     setErrors(validationErrors);
-    setDevNoticeVisible(false);
+    setLoginError("");
 
     if (validationErrors.username || validationErrors.password) {
       const targetId = validationErrors.username ? "username" : "password";
@@ -133,12 +130,41 @@ export function LoginForm() {
       return;
     }
 
-    // Phase 2 frontend preview only: demonstrate loading state without
-    // authenticating, persisting, or logging any credentials.
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 650));
-    setIsSubmitting(false);
-    setDevNoticeVisible(true);
+
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "same-origin",
+        cache: "no-store",
+        body: JSON.stringify({
+          username: username.trim(),
+          password,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        setLoginError(
+          result.message || "Unable to sign in. Please try again."
+        );
+        setPassword("");
+        return;
+      }
+
+      setPassword("");
+      window.location.replace("/greeting");
+    } catch {
+      setLoginError(
+        "Unable to connect. Please try again."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -203,7 +229,7 @@ export function LoginForm() {
               if (errors.username) {
                 setErrors((prev) => ({ ...prev, username: undefined }));
               }
-              if (devNoticeVisible) setDevNoticeVisible(false);
+              if (loginError) setLoginError("");
             }}
             className="min-h-[48px] w-full border border-border bg-background/60 px-4 py-3 text-base font-medium text-foreground placeholder:font-normal placeholder:text-accent/85 transition-colors duration-200 focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/12 disabled:cursor-not-allowed disabled:opacity-65 sm:text-[15px]"
           />
@@ -242,7 +268,7 @@ export function LoginForm() {
                 if (errors.password) {
                   setErrors((prev) => ({ ...prev, password: undefined }));
                 }
-                if (devNoticeVisible) setDevNoticeVisible(false);
+                if (loginError) setLoginError("");
               }}
               className="min-h-[48px] w-full border border-border bg-background/60 py-3 pl-4 pr-12 text-base font-medium text-foreground placeholder:font-normal placeholder:text-accent/85 transition-colors duration-200 focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/12 disabled:cursor-not-allowed disabled:opacity-65 sm:text-[15px]"
             />
@@ -290,18 +316,14 @@ export function LoginForm() {
           </button>
         </div>
 
-        {/* Development-only Phase 4 notice */}
-        {devNoticeVisible && (
+        {loginError && (
           <div
-            role="status"
+            role="alert"
             aria-live="polite"
             className="animate-fade-in border border-border bg-background/80 px-4 py-3 text-left"
           >
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-primary uppercase">
-              {brandConfig.login.devNoticeTitle}
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-accent-text">
-              {brandConfig.login.devNoticeBody}
+            <p className="text-xs font-medium leading-relaxed text-[#6e352c]">
+              {loginError}
             </p>
           </div>
         )}
@@ -309,3 +331,4 @@ export function LoginForm() {
     </div>
   );
 }
+

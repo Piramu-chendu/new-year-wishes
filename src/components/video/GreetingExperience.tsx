@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { LogoutButton } from "@/components/auth/LogoutButton";
 
 import { brandConfig } from "@/config/brand";
 import { videoConfig } from "@/config/video";
@@ -346,13 +346,12 @@ export function GreetingExperience() {
               NEW YEAR {brandConfig.year}
             </span>
 
-            <Link
-              href="/login"
+            <LogoutButton
               className={styles.exitLink}
               aria-label="Back to invitation"
             >
               Exit
-            </Link>
+            </LogoutButton>
           </header>
 
           {loading && !error && !needsInteraction && (
@@ -402,9 +401,9 @@ export function GreetingExperience() {
                 Try Again
               </button>
 
-              <Link href="/login" className={styles.secondaryButton}>
+              <LogoutButton className={styles.secondaryButton}>
                 Back to Invitation
-              </Link>
+              </LogoutButton>
             </div>
           )}
 
@@ -460,3 +459,4 @@ export function GreetingExperience() {
     </main>
   );
 }
+
