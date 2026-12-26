@@ -10,7 +10,10 @@
     "db:check": "tsx scripts/check-db.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "auth:check": "tsx scripts/check-auth.ts",
+    "auth:token-check": "tsx scripts/check-token.ts",
+    "client:create": "tsx scripts/create-client.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
