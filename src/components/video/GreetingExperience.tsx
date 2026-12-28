@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LogoutButton } from "@/components/auth/LogoutButton";
+import { useGreetingTracking } from "@/hooks/useGreetingTracking";
 
 import { brandConfig } from "@/config/brand";
 import { videoConfig } from "@/config/video";
@@ -16,6 +17,7 @@ type SafariVideo = HTMLVideoElement & {
 };
 
 export function GreetingExperience() {
+  const { trackStart, trackCompletion, resetTracking } = useGreetingTracking();
   const containerRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -222,6 +224,7 @@ export function GreetingExperience() {
   };
 
   const replay = () => {
+    resetTracking();
     const video = videoRef.current;
     if (!video) return;
 
@@ -250,6 +253,7 @@ export function GreetingExperience() {
   };
 
   const handleEnded = () => {
+    void trackCompletion();
     setPlaying(false);
     setCompleted(true);
     setControlsVisible(true);
@@ -310,6 +314,7 @@ export function GreetingExperience() {
           showControls();
         }}
         onPlaying={() => {
+          void trackStart();
           setLoading(false);
           setPlaying(true);
         }}
@@ -459,4 +464,5 @@ export function GreetingExperience() {
     </main>
   );
 }
+
 

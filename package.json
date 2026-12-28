@@ -18,7 +18,8 @@
     "client:reset": "tsx scripts/reset-client-password.ts",
     "client:activate": "tsx scripts/set-client-status.ts activate",
     "client:deactivate": "tsx scripts/set-client-status.ts deactivate",
-    "client:import": "tsx scripts/import-clients.ts"
+    "client:import": "tsx scripts/import-clients.ts",
+    "client:report": "tsx scripts/client-report.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
