@@ -1,4 +1,4 @@
-import { brandConfig } from "@/config/brand";
+﻿import { brandConfig } from "@/config/brand";
 import { NewYearBackdrop } from "@/components/decorative/NewYearBackdrop";
 import { BrandHeader } from "@/components/layout/BrandHeader";
 import { BrandFooter } from "@/components/layout/BrandFooter";
@@ -112,30 +112,7 @@ export function LoginInvitation() {
               {brandConfig.invitation.secondaryMessage}
             </p>
 
-            {/* Delicate bottom geometric sparkle motif on desktop */}
-            <div
-              aria-hidden="true"
-              className="animate-fade-in mt-6 hidden items-center gap-2.5 text-accent/70 lg:flex"
-              style={{ animationDelay: "420ms" }}
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 16 16"
-                fill="none"
-                className="shrink-0"
-              >
-                <path
-                  d="M8 1L9.4 6.6L15 8L9.4 9.4L8 15L6.6 9.4L1 8L6.6 6.6L8 1Z"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                />
-              </svg>
-              <span className="h-px w-10 bg-border" />
-              <span className="text-[11px] font-semibold tracking-[0.24em] text-accent-text uppercase">
-                PRIVATE CLIENT INVITATION
-              </span>
-            </div>
+
           </section>
 
           {/* Right login card column */}
@@ -152,3 +129,4 @@ export function LoginInvitation() {
     </div>
   );
 }
+

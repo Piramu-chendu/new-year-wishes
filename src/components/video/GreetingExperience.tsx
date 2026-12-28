@@ -308,7 +308,13 @@ export function GreetingExperience({
           setDuration(Number.isFinite(value) ? value : 0);
         }}
         onTimeUpdate={(event) => {
-          setCurrentTime(event.currentTarget.currentTime);
+          const video = event.currentTarget;
+
+          setCurrentTime(video.currentTime);
+
+          if (Number.isFinite(video.duration) && video.duration > 0) {
+            setDuration(video.duration);
+          }
         }}
         onVolumeChange={(event) => {
           setMuted(event.currentTarget.muted);
@@ -470,6 +476,7 @@ export function GreetingExperience({
     </main>
   );
 }
+
 
 
 
