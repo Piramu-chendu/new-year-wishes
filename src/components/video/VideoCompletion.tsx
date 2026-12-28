@@ -6,11 +6,13 @@ import { videoConfig } from "@/config/video";
 import styles from "@/app/greeting/greeting.module.css";
 
 interface VideoCompletionProps {
+  clientName: string;
   onReplay: () => void;
 }
 
 export function VideoCompletion({
   onReplay,
+  clientName,
 }: VideoCompletionProps) {
   const { completion } = videoConfig;
 
@@ -35,6 +37,9 @@ export function VideoCompletion({
         </h1>
 
         <p className={styles.completionMessage}>
+          <span className="mb-2 block font-medium text-[#c5ad7b] [overflow-wrap:anywhere]">
+            Dear {clientName},
+          </span>
           {completion.message}
         </p>
 
@@ -73,4 +78,5 @@ export function VideoCompletion({
     </section>
   );
 }
+
 

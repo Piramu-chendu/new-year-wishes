@@ -16,7 +16,13 @@ type SafariVideo = HTMLVideoElement & {
   webkitDisplayingFullscreen?: boolean;
 };
 
-export function GreetingExperience() {
+interface GreetingExperienceProps {
+  clientName: string;
+}
+
+export function GreetingExperience({
+  clientName,
+}: GreetingExperienceProps) {
   const { trackStart, trackCompletion, resetTracking } = useGreetingTracking();
   const containerRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -460,9 +466,10 @@ export function GreetingExperience() {
         </>
       )}
 
-      {completed && <VideoCompletion onReplay={replay} />}
+      {completed && <VideoCompletion onReplay={replay} clientName={clientName} />}
     </main>
   );
 }
+
 
 

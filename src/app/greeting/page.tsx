@@ -25,7 +25,7 @@ async function ProtectedGreeting() {
     redirect("/login");
   }
 
-  return <GreetingExperience />;
+  return <GreetingExperience clientName={client.name} />;
 }
 
 export default function GreetingPage() {
@@ -43,3 +43,4 @@ export default function GreetingPage() {
     </Suspense>
   );
 }
+
