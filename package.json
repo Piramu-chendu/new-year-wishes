@@ -13,7 +13,11 @@
     "db:studio": "drizzle-kit studio",
     "auth:check": "tsx scripts/check-auth.ts",
     "auth:token-check": "tsx scripts/check-token.ts",
-    "client:create": "tsx scripts/create-client.ts"
+    "client:create": "tsx scripts/create-client.ts",
+    "client:list": "tsx scripts/list-clients.ts",
+    "client:reset": "tsx scripts/reset-client-password.ts",
+    "client:activate": "tsx scripts/set-client-status.ts activate",
+    "client:deactivate": "tsx scripts/set-client-status.ts deactivate"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
