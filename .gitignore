@@ -50,3 +50,6 @@ clients-export*.csv
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Private client data and credentials
+/private/

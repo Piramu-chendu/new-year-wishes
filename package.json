@@ -17,10 +17,13 @@
     "client:list": "tsx scripts/list-clients.ts",
     "client:reset": "tsx scripts/reset-client-password.ts",
     "client:activate": "tsx scripts/set-client-status.ts activate",
-    "client:deactivate": "tsx scripts/set-client-status.ts deactivate"
+    "client:deactivate": "tsx scripts/set-client-status.ts deactivate",
+    "client:import": "tsx scripts/import-clients.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "csv-parse": "^7.0.3",
+    "csv-stringify": "^6.9.0",
     "drizzle-orm": "^0.45.4",
     "jose": "^6.3.1",
     "next": "16.5.3",
