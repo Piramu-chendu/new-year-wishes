@@ -17,6 +17,7 @@ const localEnv = parse(readFileSync(".env.local"));
 const previewEnv = parse(readFileSync(".env.preview.local"));
 
 const entries = [
+  ["jv consulting _(venkatesan).mp4", "Venkateshan", "JV Consulting", "jvconsulting.venkateshan"],
   ["Antarveda _(Mahalakshmi).mp4", "Mahalakshmi", "Antarveda", "antarveda.mahalakshmi"],
   ["Autistically yours (Heather).mp4", "Heather", "Autistically Yours", "autisticallyyours.heather"],
   ["Bellayin__(Norma).mp4", "Norma", "Bellayin", "bellayin.norma"],
@@ -221,3 +222,4 @@ main().catch((error: unknown) => {
   console.error("Check completed accounts and the private CSV before retrying.");
   process.exitCode = 1;
 });
+
