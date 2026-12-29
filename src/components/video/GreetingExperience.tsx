@@ -18,10 +18,12 @@ type SafariVideo = HTMLVideoElement & {
 
 interface GreetingExperienceProps {
   clientName: string;
+  videoSrc: string;
 }
 
 export function GreetingExperience({
   clientName,
+  videoSrc,
 }: GreetingExperienceProps) {
   const { trackStart, trackCompletion, resetTracking } = useGreetingTracking();
   const containerRef = useRef<HTMLElement>(null);
@@ -283,7 +285,7 @@ export function GreetingExperience({
       <video
         ref={videoRef}
         className={styles.video}
-        src={videoConfig.src}
+        src={videoSrc}
         aria-label={videoConfig.title}
         playsInline
         preload="auto"
@@ -476,6 +478,7 @@ export function GreetingExperience({
     </main>
   );
 }
+
 
 
 

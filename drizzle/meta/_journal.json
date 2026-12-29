@@ -8,6 +8,13 @@
       "when": 1798303395955,
       "tag": "0000_sturdy_marauders",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798523429075,
+      "tag": "0001_dapper_norman_osborn",
+      "breakpoints": true
     }
   ]
 }

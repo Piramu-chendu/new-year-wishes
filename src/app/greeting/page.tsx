@@ -25,7 +25,7 @@ async function ProtectedGreeting() {
     redirect("/login");
   }
 
-  return <GreetingExperience clientName={client.name} />;
+  return <GreetingExperience clientName={client.name} videoSrc="/api/greeting/video" />;
 }
 
 export default function GreetingPage() {
@@ -43,4 +43,6 @@ export default function GreetingPage() {
     </Suspense>
   );
 }
+
+
 

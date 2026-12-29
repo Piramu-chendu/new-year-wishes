@@ -18,6 +18,8 @@ export const clients = pgTable("clients", {
 
   companyName: varchar("company_name", { length: 200 }),
 
+  videoPublicId: text("video_public_id"),
+
   username: varchar("username", { length: 100 })
     .notNull()
     .unique(),
@@ -80,3 +82,4 @@ export type NewClient = typeof clients.$inferInsert;
 
 export type GreetingView = typeof greetingViews.$inferSelect;
 export type NewGreetingView = typeof greetingViews.$inferInsert;
+

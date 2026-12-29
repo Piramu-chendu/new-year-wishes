@@ -66,6 +66,7 @@ export async function getAuthenticatedClient() {
       name: clients.name,
       companyName: clients.companyName,
       username: clients.username,
+      videoPublicId: clients.videoPublicId,
     })
     .from(clients)
     .where(
@@ -88,3 +89,4 @@ export async function deleteSession(): Promise<void> {
     expires: new Date(0),
   });
 }
+

@@ -21,10 +21,12 @@
     "client:import": "tsx scripts/import-clients.ts",
     "client:report": "tsx scripts/client-report.ts",
     "db:migrate:preview": "drizzle-kit migrate --config=drizzle.preview.config.ts",
-    "client:create:preview": "tsx scripts/create-preview-client.ts"
+    "client:create:preview": "tsx scripts/create-preview-client.ts",
+    "client:provision": "tsx scripts/provision-client-videos.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.12.1",
     "csv-parse": "^7.0.3",
     "csv-stringify": "^6.9.0",
     "drizzle-orm": "^0.45.4",
